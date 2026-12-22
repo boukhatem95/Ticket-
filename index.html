@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تذكرة حرارية · Ticket thermique</title>
+<meta name="theme-color" content="#0b5fa5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تذكرة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* ============ واجهة التحكم (لا تُطبع) ============ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#e9edf1;color:#1b2733;font-family:Tahoma,Arial,"Segoe UI",sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:12px}
+.wrap:after,.clear:after{content:"";display:table;clear:both}
+h1{font-size:19px;margin:4px 0 12px}
+h1 small{font-weight:normal;color:#5b6b7a;font-size:13px}
+.card{background:#fff;border:1px solid #d3dbe3;border-radius:8px;padding:12px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px;color:#0b4a82}
+.fr{color:#6b7a89;font-size:.85em;font-weight:normal}
+.col-form{width:100%}
+.col-prev{width:100%}
+@media (min-width:900px){
+  .col-form{float:right;width:57%;padding-left:6px}
+  .col-prev{float:left;width:43%;padding-right:6px}
+  .sticky{position:-webkit-sticky;position:sticky;top:8px}
+}
+label.l{display:block;font-size:13px;color:#3a4a59;margin-bottom:3px}
+input[type=text],select{width:100%;height:42px;border:1px solid #b8c4cf;border-radius:6px;padding:0 10px;font-size:16px;background:#fff;color:#111;font-family:inherit}
+input[type=text]:focus,select:focus{outline:2px solid #2b7cc7;border-color:#2b7cc7}
+input.bad{border-color:#c62828;background:#fff4f3}
+input[readonly]{background:#f0f3f6;color:#333}
+.btn{display:inline-block;height:42px;line-height:40px;padding:0 16px;border:1px solid #0b5fa5;background:#0b5fa5;color:#fff;border-radius:6px;font-size:15px;cursor:pointer;font-family:inherit;text-align:center}
+.btn:hover{background:#094c85}
+.btn.alt{background:#fff;color:#0b5fa5}
+.btn.alt:hover{background:#eaf3fb}
+.btn.red{background:#fff;color:#b3261e;border-color:#d8aaa6}
+.btn.red:hover{background:#fdeceb}
+.btn.big{height:52px;line-height:50px;font-size:18px;width:100%;font-weight:bold;background:#157a3c;border-color:#157a3c}
+.btn.big:hover{background:#0f6130}
+.btn[disabled]{background:#aab4be;border-color:#aab4be;color:#fff;cursor:not-allowed}
+.row:after{content:"";display:table;clear:both}
+.c{float:right;padding:0 4px}
+.c25{width:25%}.c18{width:18%}.c28{width:28%}.c33{width:33.333%}.c50{width:50%}.c100{width:100%}.c20{width:20%}.c40{width:40%}.c60{width:60%}.c34{width:34%}.c66{width:66%}
+.row{margin:0 -4px 8px}
+.seg label{display:inline-block;margin:0 0 6px 8px;padding:9px 16px;border:1px solid #b8c4cf;border-radius:6px;background:#fff;cursor:pointer;font-size:15px}
+.seg input{margin:0 0 0 6px}
+.seg label.on{border-color:#0b5fa5;background:#e6f1fb;font-weight:bold}
+.item{border:1px solid #d3dbe3;border-radius:8px;padding:8px;margin-bottom:10px;background:#f9fbfd}
+.item-head{height:30px;margin-bottom:4px}
+.item-head b{float:right;font-size:13px;color:#456}
+.item-head button{float:left;height:30px;line-height:26px;padding:0 10px;font-size:13px}
+.total-box{border:2px solid #0b5fa5;border-radius:8px;padding:8px 12px;margin-top:6px;font-size:18px;font-weight:bold;background:#eef6fd}
+.total-box span.v{float:left;direction:ltr}
+.msg{border:1px solid #e0b4b0;background:#fff1f0;color:#8c1d18;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.msg ul{margin:0;padding:0 18px 0 0}
+.ok{border:1px solid #a9d6b8;background:#effaf2;color:#17592d;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.small{font-size:13px;color:#5b6b7a}
+.help ol{margin:6px 0 0;padding:0 20px 0 0}
+.help li{margin-bottom:6px}
+.kbd{display:inline-block;border:1px solid #b8c4cf;border-bottom-width:2px;border-radius:4px;padding:0 6px;background:#fff;font-family:Consolas,monospace;direction:ltr;font-size:13px}
+/* المعاينة */
+.stage{background:#cfd6dd;border:1px solid #b6c0ca;border-radius:8px;padding:14px 6px 18px}
+.zoom{text-align:center;margin-bottom:10px}
+.zoom button{height:32px;line-height:30px;padding:0 9px;font-size:13px;margin:0 2px}
+.zoom button.on{background:#0b5fa5;color:#fff}
+#ticketBox{text-align:center;overflow:hidden}
+#ticketScale{display:inline-block;text-align:left;-webkit-transform-origin:top center;-ms-transform-origin:top center;transform-origin:top center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+
+/* ============ التذكرة (الجزء الوحيد الذي يُطبع) ============ */
+#ticket{
+  box-sizing:border-box;width:72mm;margin:0;background:#fff;color:#000;
+  font-family:Arial,"Liberation Sans",Helvetica,Tahoma,sans-serif;font-size:10.5px;line-height:1.2;
+  padding:5mm 0 9mm;text-align:left;direction:ltr;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+#ticket.w58{width:48mm;font-size:8.2px}
+#ticket.dark,#ticket.dark *{-webkit-text-stroke:.25px #000}
+#ticket *{color:#000}
+#ticket .t-title{text-align:center;font-weight:bold;font-size:1.2em;text-decoration:underline;word-wrap:break-word}
+#ticket .t-num{text-align:center;padding-left:13%;font-family:"Times New Roman","Liberation Serif",Times,serif;font-weight:bold;font-size:1.6em;line-height:1;margin-top:.5em;white-space:nowrap}
+#ticket .t-date{text-align:right;padding-right:10%;margin-top:0;white-space:nowrap}
+#ticket .t-vend{text-align:right;padding-right:18%;font-style:italic;margin-top:.2em;white-space:nowrap}
+#ticket .t-table{text-align:right;padding-right:18%;margin-top:.53em;white-space:nowrap}
+#ticket .t-dash{border-top:1px dashed #000;height:0;margin-top:.48em;overflow:hidden}
+#ticket .t-dash.short{width:34%;margin-left:33%;margin-top:0}
+#ticket table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:.2em}
+#ticket th{font-size:1.3em;font-weight:bold;padding:0;text-align:center;vertical-align:bottom}
+#ticket th.c-art{text-align:left}
+#ticket th span{display:inline-block;border-bottom:1px dotted #000;padding:0 .08em 1px}
+#ticket td{padding:0;vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}
+#ticket td.c-qte{text-align:center}
+#ticket td.c-prix{text-align:right;padding-right:.45em}
+#ticket td.c-tot{text-align:right}
+#ticket .c-art{width:41%}
+#ticket .c-qte{width:15%}
+#ticket .c-prix{width:19%}
+#ticket .c-tot{width:25%}
+#ticket.w58 .c-art{width:34%}
+#ticket.w58 .c-qte{width:12%}
+#ticket.w58 .c-prix{width:24%}
+#ticket.w58 .c-tot{width:30%}
+#ticket tr.first td{padding-top:1.2em}
+#ticket td{padding-bottom:.35em}
+#ticket .t-gap{height:3.3em}
+#ticket .t-total{text-align:center;font-family:"Times New Roman","Liberation Serif",Times,serif;font-weight:bold;font-size:1.5em;line-height:1.15;margin-top:.65em;white-space:nowrap}
+#ticket .t-recu{text-align:center;font-size:1.05em;margin-top:.44em}
+#ticket .t-rendu{text-align:center;font-size:1.05em;margin-top:.2em}
+#ticket .t-dash.d2{margin-top:1.7em}
+#ticket .t-pay{font-weight:bold;font-size:1.25em;text-decoration:underline;margin-top:1.05em;padding-left:2%}
+#ticket .t-foot{text-align:center;font-size:.85em;margin-top:.47em;word-wrap:break-word}
+#ticket .t-foot2{text-align:center;font-size:.85em;margin-top:.38em;padding-left:9%}
+#ticket .t-stars{text-align:center;font-size:.7em;margin-top:0}
+
+/* ============ الطباعة ============ */
+@media print{
+  html,body{margin:0!important;padding:0!important;background:#fff!important;width:auto!important;height:auto!important}
+  .noprint{display:none!important}
+  .wrap,.col-prev,.sticky,.stage,#ticketBox{display:block!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;float:none!important;width:auto!important;max-width:none!important;height:auto!important;overflow:visible!important;position:static!important}
+  #ticketScale{display:block!important;-webkit-transform:none!important;-ms-transform:none!important;transform:none!important;box-shadow:none!important;margin:0 auto!important}
+  #ticket{margin:0 auto!important;box-shadow:none!important;page-break-inside:avoid;break-inside:avoid}
+}
+</style>
+<style id="pageStyle">@page{size:80mm auto;margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="noprint">تذكرة حرارية <small>· Ticket thermique</small></h1>
+
+  <div class="col-form noprint">
+
+    <div class="card">
+      <h2>عرض الورق <span class="fr">Largeur du papier</span></h2>
+      <div class="seg" id="paperSeg">
+        <label id="lbl80"><input type="radio" name="paper" value="80" id="p80"><span dir="ltr">80 mm</span></label>
+        <label id="lbl58"><input type="radio" name="paper" value="58" id="p58"><span dir="ltr">58 mm</span></label>
+      </div>
+      <div class="seg">
+        <label id="lblDark"><input type="checkbox" id="chkDark">خط أغمق <span class="fr">Texte plus foncé</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>المنتجات والأسعار <span class="fr">Articles et prix</span></h2>
+      <div id="items"></div>
+      <button type="button" class="btn alt" id="btnAdd">+ إضافة سطر <span class="fr">Ajouter</span></button>
+      <div class="total-box clear"><span>المجموع <span class="fr">Total</span></span><span class="v" id="sumBox">0,00</span></div>
+      <div class="row" style="margin-top:12px">
+        <div class="c c100">
+          <label class="l" for="recu">المبلغ المقبوض (اختياري) <span class="fr">Reçu — vide = égal au total</span></label>
+          <input type="text" id="recu" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="المجموع / Total">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>التاريخ والوقت <span class="fr">Date et heure</span></h2>
+      <div class="row">
+        <div class="c c18"><label class="l" for="fd">اليوم <span class="fr">Jour</span></label><input type="text" id="fd" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+        <div class="c c18"><label class="l" for="fm">الشهر <span class="fr">Mois</span></label><input type="text" id="fm" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+        <div class="c c28"><label class="l" for="fy">السنة <span class="fr">Année</span></label><input type="text" id="fy" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+        <div class="c c18"><label class="l" for="fh">الساعة <span class="fr">Heure</span></label><input type="text" id="fh" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+        <div class="c c18"><label class="l" for="fi">الدقيقة <span class="fr">Min</span></label><input type="text" id="fi" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+      </div>
+      <button type="button" class="btn alt" id="btnNow">⟳ التاريخ والوقت الآن <span class="fr">Maintenant</span></button>
+      <div class="small" style="margin-top:6px" id="dateHint"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="cursor:pointer" id="detTitle"><span id="detArrow">▸</span> بيانات المنشأة والتذكرة <span class="fr">Établissement et ticket</span></h2>
+      <div id="det" style="display:none">
+        <div class="row">
+          <div class="c c60"><label class="l" for="sTitle">اسم المنشأة (العنوان) <span class="fr">Titre</span></label><input type="text" id="sTitle" maxlength="40" dir="auto"></div>
+          <div class="c c40"><label class="l" for="sNum">رقم التذكرة <span class="fr">N°</span></label><input type="text" id="sNum" maxlength="16"></div>
+        </div>
+        <div class="row">
+          <div class="c c50"><label class="l" for="sVend">البائع <span class="fr">Vendeur</span></label><input type="text" id="sVend" maxlength="24" dir="auto"></div>
+          <div class="c c50"><label class="l" for="sTable">الطاولة <span class="fr">Table</span></label><input type="text" id="sTable" maxlength="12" dir="auto"></div>
+        </div>
+        <div class="row">
+          <div class="c c60"><label class="l" for="sFoot">سطر التذييل <span class="fr">Pied de page</span></label><input type="text" id="sFoot" maxlength="40" dir="auto"></div>
+          <div class="c c40"><label class="l" for="sFoot2">كلمة الترحيب <span class="fr">Accueil</span></label><input type="text" id="sFoot2" maxlength="24" dir="auto"></div>
+        </div>
+        <div class="small">اكتب هنا اسم شركتك. تُحفظ هذه البيانات على هذا الجهاز فقط.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="status"></div>
+      <button type="button" class="btn big" id="btnPrint">🖨 طباعة <span style="font-weight:normal">/ Imprimer</span></button>
+      <div style="margin-top:10px">
+        <button type="button" class="btn alt" id="btnView" style="margin-left:6px">▼ عرض التذكرة <span class="fr">Voir le ticket</span></button>
+        <button type="button" class="btn red" id="btnNew">تذكرة جديدة <span class="fr">Nouveau ticket</span></button>
+      </div>
+    </div>
+
+    <div class="card help">
+      <h2>ضبط الطباعة في 3 خطوات <span class="fr">Réglage de l'impression</span></h2>
+      <ol>
+        <li>اضغط <bdi dir="ltr"><span class="kbd">Ctrl</span> + <span class="kbd">P</span></bdi> واختر الطابعة <bdi dir="ltr"><b>Smart</b></bdi>، وحجم الورق <bdi dir="ltr"><b>80 mm</b></bdi> (أو <bdi dir="ltr">58 mm</bdi> حسب اختيارك أعلاه).</li>
+        <li>الهوامش <bdi dir="ltr"><span class="kbd">Margins</span></bdi> = <bdi dir="ltr"><b>None</b></bdi> (بدون)، والمقياس <bdi dir="ltr"><span class="kbd">Scale</span></bdi> = <bdi dir="ltr"><b>100%</b></bdi>، وأَلغِ خيار <bdi dir="ltr"><b>Headers and footers</b></bdi> (الرؤوس والتذييلات).</li>
+        <li>من <bdi dir="ltr"><span class="kbd">Preferences</span></bdi> في نافذة الطابعة ارفع <bdi dir="ltr"><b>Print density</b></bdi> (الكثافة) إلى الأعلى، ثم اضغط <bdi dir="ltr"><b>Print</b></bdi>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="col-prev">
+    <div class="sticky">
+      <div class="stage">
+        <div class="zoom noprint">
+          <span class="small">Zoom</span>
+          <button type="button" class="btn alt" data-z="1">100%</button>
+          <button type="button" class="btn alt" data-z="1.5">150%</button>
+          <button type="button" class="btn alt" data-z="2">200%</button>
+        </div>
+        <div id="ticketBox">
+          <div id="ticketScale"><div id="ticket"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var MAX_ITEMS = 30;
+  var LS_KEY = 'ticket_thermique_v1';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- الحالة ---------- */
+  var cfg = { paper: '80', dark: true, title: 'Forêt Elhadj', num: '0001- 01', vend: 'Othman', table: '', foot: 'FORÊT ELHADJ', foot2: 'BIENVENUE', zoom: 0 };
+  var st = {
+    items: [{ name: 'Ticket jeux 100 da', qty: '4', price: '100' }],
+    d: '', m: '', y: '', h: '', i: '', recu: ''
+  };
+  var qtyEls = [], priceEls = [], totEls = [], nameEls = [];
+
+  /* ---------- حفظ الإعدادات (اختياري، لا يؤثر إن لم يتوفر التخزين) ---------- */
+  function loadCfg() {
+    try {
+      var raw = window.localStorage.getItem(LS_KEY);
+      if (!raw) { return; }
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') { return; }
+      var keys = ['title', 'num', 'vend', 'table', 'foot', 'foot2'];
+      for (var k = 0; k < keys.length; k++) {
+        if (typeof o[keys[k]] === 'string') { cfg[keys[k]] = o[keys[k]].slice(0, 60); }
+      }
+      if (o.paper === '58' || o.paper === '80') { cfg.paper = o.paper; }
+      if (typeof o.dark === 'boolean') { cfg.dark = o.dark; }
+      if (typeof o.zoom === 'number' && o.zoom >= 0 && o.zoom <= 2) { cfg.zoom = o.zoom; }
+    } catch (e) { /* تجاهل */ }
+  }
+  function saveCfg() {
+    try { window.localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch (e) { /* تجاهل */ }
+  }
+
+  /* ---------- أدوات ---------- */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function trim(s) { return String(s).replace(/^\s+|\s+$/g, ''); }
+  function hasClass(el, c) { return (' ' + el.className + ' ').indexOf(' ' + c + ' ') > -1; }
+  function setClass(el, c, on) {
+    var has = hasClass(el, c);
+    if (on && !has) { el.className = trim(el.className + ' ' + c); }
+    if (!on && has) { el.className = trim((' ' + el.className + ' ').replace(' ' + c + ' ', ' ')); }
+  }
+  /* أرقام عربية/فارسية ← لاتينية، وفواصل عربية ← عادية */
+  function normNum(s) {
+    s = String(s)
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u066B\u060C]/g, '.')
+      .replace(/[\u066C\s\u00A0]/g, '')
+      .replace(/,/g, '.');
+    return s;
+  }
+  /* مبلغ بالسنتيم: يعيد عددًا صحيحًا أو NaN */
+  function parseMoney(s) {
+    s = normNum(s);
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(s)) { return NaN; }
+    return Math.round(parseFloat(s) * 100);
+  }
+  function parseQty(s) {
+    s = normNum(s);
+    if (!/^\d{1,5}(\.\d{1,3})?$/.test(s)) { return NaN; }
+    var q = parseFloat(s);
+    return q > 0 ? q : NaN;
+  }
+  function fmt(c) {
+    var neg = c < 0;
+    c = Math.abs(c);
+    var i = Math.floor(c / 100), f = c % 100;
+    return (neg ? '-' : '') + i + ',' + pad2(f);
+  }
+  function fmtQty(q) {
+    var s = String(Math.round(q * 1000) / 1000);
+    return s.replace('.', ',');
+  }
+  function daysIn(y, m) { return new Date(y, m, 0).getDate(); }
+
+  /* ---------- التاريخ ---------- */
+  function fillNow() {
+    var n = new Date();
+    st.d = pad2(n.getDate()); st.m = pad2(n.getMonth() + 1); st.y = String(n.getFullYear());
+    st.h = pad2(n.getHours()); st.i = pad2(n.getMinutes());
+    $('fd').value = st.d; $('fm').value = st.m; $('fy').value = st.y; $('fh').value = st.h; $('fi').value = st.i;
+  }
+  function readDate() {
+    var d = parseInt(normNum(st.d), 10), m = parseInt(normNum(st.m), 10), y = parseInt(normNum(st.y), 10);
+    var h = parseInt(normNum(st.h), 10), i = parseInt(normNum(st.i), 10);
+    var okNum = /^\d{1,2}$/.test(normNum(st.d)) && /^\d{1,2}$/.test(normNum(st.m)) && /^\d{4}$/.test(normNum(st.y)) &&
+                /^\d{1,2}$/.test(normNum(st.h)) && /^\d{1,2}$/.test(normNum(st.i));
+    if (!okNum) { return null; }
+    if (y < 1900 || y > 2999 || m < 1 || m > 12 || d < 1 || d > daysIn(y, m) || h < 0 || h > 23 || i < 0 || i > 59) { return null; }
+    var wd = new Date(y, m - 1, d).getDay();
+    return { d: d, m: m, y: y, h: h, i: i, line: DAYS[wd] + ' ' + d + ' ' + MONTHS[m - 1] + ' ' + y + ' \u00e0 ' + pad2(h) + ':' + pad2(i) };
+  }
+
+  /* ---------- الحساب والتحقق ---------- */
+  function compute() {
+    var errors = [], lines = [], total = 0, bad = {};
+    var n = 0;
+    for (var k = 0; k < st.items.length; k++) {
+      var it = st.items[k];
+      var name = trim(it.name), blank = (name === '' && trim(it.price) === '');
+      if (blank) { continue; }
+      n++;
+      var qty = parseQty(it.qty), price = parseMoney(it.price);
+      var ln = { name: name, qtyTxt: '?', priceTxt: '?', totTxt: '?', ok: true };
+      if (name === '') { errors.push('السطر ' + (k + 1) + ': اكتب اسم المنتج · Nom manquant'); bad['n' + k] = 1; ln.ok = false; }
+      if (isNaN(qty)) { errors.push('السطر ' + (k + 1) + ': الكمية غير صحيحة (مثال: 1 أو 2,5) · Quantité invalide'); bad['q' + k] = 1; ln.ok = false; }
+      if (isNaN(price)) { errors.push('السطر ' + (k + 1) + ': السعر غير صحيح (مثال: 100 أو 99,50) · Prix invalide'); bad['p' + k] = 1; ln.ok = false; }
+      if (ln.ok) {
+        var lt = Math.round(qty * price);
+        ln.qtyTxt = fmtQty(qty); ln.priceTxt = fmt(price); ln.totTxt = fmt(lt);
+        ln.lt = lt;
+        total += lt;
+      }
+      ln.idx = k;
+      lines.push(ln);
+    }
+    if (n === 0) { errors.push('أضف منتجًا واحدًا على الأقل · Ajoutez au moins un article'); }
+    if (n > 0 && errors.length === 0 && total <= 0) { errors.push('المجموع يساوي صفرًا · Total égal à 0'); }
+    var dt = readDate();
+    if (!dt) { errors.push('التاريخ أو الوقت غير صحيح · Date ou heure invalide'); }
+    var recu = total, rendu = 0, recuTxt = trim(st.recu);
+    if (recuTxt !== '') {
+      recu = parseMoney(recuTxt);
+      if (isNaN(recu)) { errors.push('المبلغ المقبوض غير صحيح · Montant reçu invalide'); bad.recu = 1; recu = 0; }
+      else if (errors.length === 0 && recu < total) { errors.push('المبلغ المقبوض أقل من المجموع · Montant reçu insuffisant'); bad.recu = 1; }
+    }
+    rendu = recu - total;
+    return { errors: errors, lines: lines, total: total, recu: recu, rendu: rendu, date: dt, bad: bad };
+  }
+
+  /* ---------- رسم التذكرة ---------- */
+  function renderTicket(r) {
+    var h = '';
+    h += '<div class="t-title">' + esc(cfg.title) + '</div>';
+    h += '<div class="t-num">N\u00b0 : ' + esc(cfg.num) + '</div>';
+    h += '<div class="t-date">' + esc(r.date ? r.date.line : '-- --') + '</div>';
+    if (trim(cfg.vend) !== '') { h += '<div class="t-vend" dir="auto">Vendeur : ' + esc(cfg.vend) + '</div>'; }
+    h += '<div class="t-table" dir="auto">Table : ' + esc(cfg.table) + '</div>';
+    h += '<div class="t-dash"></div>';
+    h += '<table><thead><tr><th class="c-art"><span>Article</span></th><th class="c-qte"><span>Qte</span></th><th class="c-prix"><span>Prix</span></th><th class="c-tot"><span>Total</span></th></tr></thead><tbody>';
+    for (var k = 0; k < r.lines.length; k++) {
+      var l = r.lines[k];
+      h += '<tr' + (k === 0 ? ' class="first"' : '') + '><td class="c-art" dir="auto">' + esc(l.name) + '</td><td class="c-qte">' + esc(l.qtyTxt) + '</td><td class="c-prix">' + esc(l.priceTxt) + '</td><td class="c-tot">' + esc(l.totTxt) + '</td></tr>';
+    }
+    if (r.lines.length === 0) { h += '<tr class="first"><td class="c-art">&nbsp;</td><td></td><td></td><td></td></tr>'; }
+    h += '</tbody></table>';
+    h += '<div class="t-gap"></div>';
+    h += '<div class="t-dash short"></div>';
+    h += '<div class="t-total">Total : ' + fmt(r.total) + '</div>';
+    h += '<div class="t-recu">Re\u00e7u : ' + fmt(r.recu) + '</div>';
+    h += '<div class="t-rendu">Rendu : ' + fmt(r.rendu) + '</div>';
+    h += '<div class="t-dash d2"></div>';
+    h += '<div class="t-pay">Pay\u00e9 : En esp\u00e8ce</div>';
+    if (trim(cfg.foot) !== '') { h += '<div class="t-foot" dir="auto">' + esc(cfg.foot) + '</div>'; }
+    if (trim(cfg.foot2) !== '') { h += '<div class="t-foot2" dir="auto">' + esc(cfg.foot2) + '</div>'; }
+    h += '<div class="t-stars">**</div>';
+    var t = $('ticket');
+    t.innerHTML = h;
+    t.className = (cfg.paper === '58' ? 'w58' : '') + (cfg.dark ? ' dark' : '');
+  }
+
+  /* حجم الصفحة = حجم التذكرة تمامًا (بدون صفحة ثانية فارغة) */
+  function updatePage() {
+    var t = $('ticket');
+    var hpx = t.offsetHeight || 0;
+    var mm = Math.ceil(hpx * 25.4 / 96) + 2;
+    if (mm < 40) { mm = 40; }
+    $('pageStyle').firstChild
+      ? ($('pageStyle').firstChild.nodeValue = '@page{size:' + cfg.paper + 'mm ' + mm + 'mm;margin:0}')
+      : $('pageStyle').appendChild(document.createTextNode('@page{size:' + cfg.paper + 'mm ' + mm + 'mm;margin:0}'));
+  }
+
+  function applyZoom() {
+    var box = $('ticketBox'), sc = $('ticketScale'), t = $('ticket');
+    var z = cfg.zoom;
+    if (!z) { z = (document.documentElement.clientWidth >= 900) ? 1.5 : 1; }
+    var avail = box.clientWidth - 12;
+    var w = t.offsetWidth || 272;
+    var maxZ = Math.floor((avail / w) * 20) / 20;
+    if (maxZ < 1) { maxZ = 1; }
+    if (z > maxZ) { z = maxZ; }
+    var tr = 'scale(' + z + ')';
+    sc.style.webkitTransform = tr; sc.style.msTransform = tr; sc.style.transform = tr;
+    box.style.height = Math.ceil(t.offsetHeight * z + 4) + 'px';
+    var bs = document.getElementsByTagName('button');
+    for (var k = 0; k < bs.length; k++) {
+      var dz = bs[k].getAttribute('data-z');
+      if (dz) { setClass(bs[k], 'on', cfg.zoom ? parseFloat(dz) === cfg.zoom : (parseFloat(dz) === (document.documentElement.clientWidth >= 900 ? 1.5 : 1))); }
+    }
+  }
+
+  /* ---------- تحديث كل شيء ---------- */
+  function refresh() {
+    var r = compute();
+    renderTicket(r);
+    $('sumBox').innerHTML = esc(fmt(r.total)) + ' <span class="fr">DA</span>';
+    for (var k = 0; k < st.items.length; k++) {
+      var ok = true;
+      if (nameEls[k]) { setClass(nameEls[k], 'bad', !!r.bad['n' + k]); }
+      if (qtyEls[k]) { setClass(qtyEls[k], 'bad', !!r.bad['q' + k]); }
+      if (priceEls[k]) { setClass(priceEls[k], 'bad', !!r.bad['p' + k]); }
+      var txt = '';
+      for (var j = 0; j < r.lines.length; j++) { if (r.lines[j].idx === k && r.lines[j].ok) { txt = r.lines[j].totTxt; } }
+      if (totEls[k]) { totEls[k].value = txt; }
+    }
+    setClass($('recu'), 'bad', !!r.bad.recu);
+    var dh = $('dateHint');
+    dh.innerHTML = r.date ? ('سيظهر على التذكرة: <b dir="ltr">' + esc(r.date.line) + '</b>') : '<span style="color:#b3261e">التاريخ أو الوقت غير صحيح</span>';
+    var fids = ['fd', 'fm', 'fy', 'fh', 'fi'];
+    for (var f = 0; f < fids.length; f++) { setClass($(fids[f]), 'bad', !r.date); }
+    var s = $('status');
+    if (r.errors.length) {
+      var li = '';
+      for (var e = 0; e < r.errors.length && e < 6; e++) { li += '<li>' + esc(r.errors[e]) + '</li>'; }
+      s.innerHTML = '<div class="msg" role="alert"><b>صحّح التالي قبل الطباعة:</b><ul>' + li + '</ul></div>';
+    } else {
+      s.innerHTML = '<div class="ok">التذكرة جاهزة للطباعة ✓ · Prête à imprimer</div>';
+    }
+    $('btnPrint').disabled = r.errors.length > 0;
+    updatePage();
+    applyZoom();
+    return r;
+  }
+
+  /* ---------- أسطر المنتجات ---------- */
+  function mk(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (html) { e.innerHTML = html; }
+    return e;
+  }
+  function field(label, input, cls) {
+    var c = mk('div', 'c ' + cls);
+    var l = mk('label', 'l', label);
+    c.appendChild(l);
+    c.appendChild(input);
+    return c;
+  }
+  function buildItems() {
+    var box = $('items');
+    box.innerHTML = '';
+    qtyEls = []; priceEls = []; totEls = []; nameEls = [];
+    for (var k = 0; k < st.items.length; k++) {
+      (function (k) {
+        var it = st.items[k];
+        var row = mk('div', 'item');
+        var head = mk('div', 'item-head');
+        head.appendChild(mk('b', '', 'سطر ' + (k + 1) + ' <span class="fr">Ligne ' + (k + 1) + '</span>'));
+        var del = mk('button', 'btn red', 'حذف <span class="fr">Supprimer</span>');
+        del.type = 'button';
+        del.onclick = function () {
+          if (st.items.length === 1) { st.items[0] = { name: '', qty: '1', price: '' }; }
+          else { st.items.splice(k, 1); }
+          buildItems(); refresh();
+        };
+        head.appendChild(del);
+        row.appendChild(head);
+
+        var rn = mk('div', 'row');
+        var inName = mk('input'); inName.type = 'text'; inName.maxLength = 60; inName.value = it.name; inName.setAttribute('dir', 'auto');
+        inName.setAttribute('autocomplete', 'off'); inName.placeholder = 'اسم المنتج / Nom de l\u2019article';
+        inName.oninput = function () { it.name = inName.value; refresh(); };
+        rn.appendChild(field('الاسم <span class="fr">Article</span>', inName, 'c100'));
+        row.appendChild(rn);
+
+        var r2 = mk('div', 'row');
+        var inQ = mk('input'); inQ.type = 'text'; inQ.maxLength = 9; inQ.value = it.qty; inQ.setAttribute('inputmode', 'decimal'); inQ.setAttribute('autocomplete', 'off');
+        inQ.oninput = function () { it.qty = inQ.value; refresh(); };
+        var inP = mk('input'); inP.type = 'text'; inP.maxLength = 12; inP.value = it.price; inP.setAttribute('inputmode', 'decimal'); inP.setAttribute('autocomplete', 'off');
+        inP.oninput = function () { it.price = inP.value; refresh(); };
+        var inT = mk('input'); inT.type = 'text'; inT.readOnly = true; inT.tabIndex = -1; inT.value = '';
+        r2.appendChild(field('الكمية <span class="fr">Qte</span>', inQ, 'c25'));
+        r2.appendChild(field('السعر <span class="fr">Prix</span>', inP, 'c34'));
+        r2.appendChild(field('المجموع <span class="fr">Total</span>', inT, 'c40'));
+        row.appendChild(r2);
+        box.appendChild(row);
+        nameEls[k] = inName; qtyEls[k] = inQ; priceEls[k] = inP; totEls[k] = inT;
+      })(k);
+    }
+    $('btnAdd').disabled = st.items.length >= MAX_ITEMS;
+  }
+
+  /* ---------- ربط الأحداث ---------- */
+  function bindText(id, getSet, after) {
+    var el = $(id);
+    var fn = function () { getSet(el.value); if (after) { after(); } refresh(); };
+    el.oninput = fn;
+    el.onchange = fn;
+  }
+  function syncPaperUi() {
+    $('p80').checked = cfg.paper === '80';
+    $('p58').checked = cfg.paper === '58';
+    setClass($('lbl80'), 'on', cfg.paper === '80');
+    setClass($('lbl58'), 'on', cfg.paper === '58');
+    $('chkDark').checked = !!cfg.dark;
+    setClass($('lblDark'), 'on', !!cfg.dark);
+  }
+  function newTicket() {
+    st.items = [{ name: '', qty: '1', price: '' }];
+    st.recu = ''; $('recu').value = '';
+    fillNow();
+    buildItems(); refresh();
+    if (nameEls[0]) { nameEls[0].focus(); }
+  }
+
+  function doPrint() {
+    var r = refresh();
+    if (r.errors.length) { return; }
+    updatePage();
+    window.print();
+  }
+
+  function init() {
+    loadCfg();
+    $('sTitle').value = cfg.title; $('sNum').value = cfg.num; $('sVend').value = cfg.vend;
+    $('sTable').value = cfg.table; $('sFoot').value = cfg.foot; $('sFoot2').value = cfg.foot2;
+    fillNow();
+    syncPaperUi();
+    buildItems();
+
+    bindText('sTitle', function (v) { cfg.title = v; }, saveCfg);
+    bindText('sNum', function (v) { cfg.num = v; }, saveCfg);
+    bindText('sVend', function (v) { cfg.vend = v; }, saveCfg);
+    bindText('sTable', function (v) { cfg.table = v; }, saveCfg);
+    bindText('sFoot', function (v) { cfg.foot = v; }, saveCfg);
+    bindText('sFoot2', function (v) { cfg.foot2 = v; }, saveCfg);
+    bindText('recu', function (v) { st.recu = v; });
+    bindText('fd', function (v) { st.d = v; });
+    bindText('fm', function (v) { st.m = v; });
+    bindText('fy', function (v) { st.y = v; });
+    bindText('fh', function (v) { st.h = v; });
+    bindText('fi', function (v) { st.i = v; });
+
+    /* ترقيم الخانات الصغيرة عند مغادرتها (05 بدل 5) */
+    var padIds = { fd: 'd', fm: 'm', fh: 'h', fi: 'i' };
+    for (var id in padIds) {
+      if (padIds.hasOwnProperty(id)) {
+        (function (id, key) {
+          $(id).onblur = function () {
+            var v = normNum($(id).value);
+            if (/^\d$/.test(v)) { $(id).value = '0' + v; st[key] = '0' + v; refresh(); }
+          };
+        })(id, padIds[id]);
+      }
+    }
+
+    $('p80').onclick = function () { cfg.paper = '80'; syncPaperUi(); saveCfg(); refresh(); };
+    $('p58').onclick = function () { cfg.paper = '58'; syncPaperUi(); saveCfg(); refresh(); };
+    $('chkDark').onclick = function () { cfg.dark = $('chkDark').checked; syncPaperUi(); saveCfg(); refresh(); };
+    $('btnAdd').onclick = function () {
+      if (st.items.length >= MAX_ITEMS) { return; }
+      st.items.push({ name: '', qty: '1', price: '' });
+      buildItems(); refresh();
+      var last = nameEls[nameEls.length - 1];
+      if (last) { last.focus(); }
+    };
+    $('btnNow').onclick = function () { fillNow(); refresh(); };
+    $('btnPrint').onclick = doPrint;
+    $('btnNew').onclick = newTicket;
+    $('btnView').onclick = function () { var b = $('ticketBox'); if (b.scrollIntoView) { b.scrollIntoView(true); } };
+    $('detTitle').onclick = function () {
+      var d = $('det'), open = d.style.display === 'none';
+      d.style.display = open ? 'block' : 'none';
+      $('detArrow').innerHTML = open ? '\u25be' : '\u25b8';
+    };
+    var zb = document.getElementsByTagName('button');
+    for (var k = 0; k < zb.length; k++) {
+      (function (b) {
+        var z = b.getAttribute('data-z');
+        if (z) { b.onclick = function () { cfg.zoom = parseFloat(z); saveCfg(); applyZoom(); }; }
+      })(zb[k]);
+    }
+
+    if (window.addEventListener) {
+      window.addEventListener('beforeprint', function () { refresh(); });
+      window.addEventListener('resize', applyZoom);
+    }
+    refresh();
+  }
+
+  init();
+
+  /* تثبيت كتطبيق + العمل دون إنترنت (يعمل فقط عند فتح الصفحة من رابط http/https) */
+  if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* تجاهل */ });
+    });
+  }
+})();
+</script>
+</body>
+</html>
